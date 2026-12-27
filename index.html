@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1320">
+    <meta name="description" content="AzureStay PMS - Modern hotel property management and room booking dashboard.">
+    <title>AzureStay PMS | Hotel Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">A</div>
+                <div>
+                    <h2>AzureStay</h2>
+                    <span>PROPERTY MANAGEMENT</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#rooms" class="nav-link">
+                    <span>▤</span> Room Inventory
+                </a>
+
+                <a href="#reservations" class="nav-link">
+                    <span>▣</span> Reservations
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">MANAGEMENT</p>
+
+                <a href="#rooms" class="nav-link">
+                    <span>✧</span> Housekeeping
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <span>◷</span> Analytics
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Property Manager</small>
+                    </div>
+                </div>
+                <p class="sidebar-version">AzureStay PMS v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+                    <div>
+                        <p class="eyebrow">PROPERTY OVERVIEW</p>
+                        <h1>Hotel Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-indicator">
+                        <span class="live-dot"></span>
+                        System Live
+                    </div>
+                    <div class="date-display" id="currentDate"></div>
+                </div>
+            </header>
+
+            <!-- Welcome -->
+            <section class="welcome-section">
+                <div>
+                    <h2>Welcome back, Admin <span>✦</span></h2>
+                    <p>Here's what's happening at your property today.</p>
+                </div>
+
+                <button class="primary-btn" id="openBookingBtn">
+                    <span>＋</span> New Reservation
+                </button>
+            </section>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid" id="analytics">
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Occupancy Rate</span>
+                        <div class="kpi-icon cyan">◈</div>
+                    </div>
+                    <h2 id="occupancyRate">0%</h2>
+                    <p class="kpi-description">
+                        <span class="positive">● Live</span>
+                        Current room occupancy
+                    </p>
+                    <div class="progress-track">
+                        <div class="progress-fill cyan-fill" id="occupancyProgress"></div>
+                    </div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Available Rooms</span>
+                        <div class="kpi-icon blue">▤</div>
+                    </div>
+                    <h2 id="availableRooms">0</h2>
+                    <p class="kpi-description">Ready for new reservations</p>
+                    <div class="kpi-footer">
+                        <span class="mini-dot green-dot"></span>
+                        Ready to check in
+                    </div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Housekeeping</span>
+                        <div class="kpi-icon orange">✧</div>
+                    </div>
+                    <h2 id="cleaningRooms">0</h2>
+                    <p class="kpi-description">Rooms awaiting cleaning</p>
+                    <div class="kpi-footer">
+                        <span class="mini-dot orange-dot"></span>
+                        Requires attention
+                    </div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Projected Nightly Revenue</span>
+                        <div class="kpi-icon purple">₹</div>
+                    </div>
+                    <h2 id="nightlyRevenue">₹0</h2>
+                    <p class="kpi-description">Based on occupied rooms</p>
+                    <div class="kpi-footer">
+                        <span class="mini-dot purple-dot"></span>
+                        Current room revenue
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Room Inventory -->
+            <section class="content-section" id="rooms">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PROPERTY OPERATIONS</p>
+                        <h2>Room Inventory</h2>
+                        <p class="section-subtitle">
+                            Monitor room availability and manage stays.
+                        </p>
+                    </div>
+
+                    <button class="secondary-btn" id="resetBtn">
+                        ↻ Reset Demo Data
+                    </button>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search room number or guest..."
+                            aria-label="Search rooms">
+                    </div>
+
+                    <div class="filter-pills" id="filterPills">
+                        <button class="filter-btn active" data-filter="All">All</button>
+                        <button class="filter-btn" data-filter="Available">Available</button>
+                        <button class="filter-btn" data-filter="Occupied">Occupied</button>
+                        <button class="filter-btn" data-filter="Cleaning">Cleaning</button>
+                    </div>
+                </div>
+
+                <div class="room-summary">
+                    <span id="roomCount">0 rooms</span>
+                    <span>● Live inventory</span>
+                </div>
+
+                <div class="room-grid" id="roomGrid">
+                    <!-- Room cards generated by JavaScript -->
+                </div>
+
+            </section>
+
+            <!-- Reservations -->
+            <section class="content-section reservations-section" id="reservations">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">GUEST MANAGEMENT</p>
+                        <h2>Reservations Ledger</h2>
+                        <p class="section-subtitle">
+                            Recent bookings and guest information.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>GUEST</th>
+                                <th>ROOM</th>
+                                <th>CHECK-IN</th>
+                                <th>CHECK-OUT</th>
+                                <th>NIGHTS</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservationTable">
+                            <!-- Reservations generated by JavaScript -->
+                        </tbody>
+                    </table>
+
+                    <div class="empty-table" id="emptyReservations" hidden>
+                        No reservations found.
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <p>© 2024 AzureStay PMS. Built for modern hospitality.</p>
+                <p>Powered by Vanilla HTML, CSS & JavaScript</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+
+        <div class="booking-modal">
+
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">GUEST MANAGEMENT</p>
+                    <h2 id="modalTitle">Create Reservation</h2>
+                    <p>Enter guest details to reserve a room.</p>
+                </div>
+
+                <button class="close-modal" id="closeBookingBtn" aria-label="Close modal">×</button>
+            </div>
+
+            <form id="bookingForm">
+
+                <div class="form-group">
+                    <label for="guestName">Guest Full Name</label>
+                    <input type="text" id="guestName" placeholder="Enter guest name" maxlength="70" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestEmail">Email Address</label>
+                        <input type="email" id="guestEmail" placeholder="guest@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guestPhone">Phone Number</label>
+                        <input type="tel" id="guestPhone" placeholder="+91 9876543210" maxlength="20" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomSelect">Available Room</label>
+                    <select id="roomSelect" required>
+                        <option value="">Select a room</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkIn">Check-in Date</label>
+                        <input type="date" id="checkIn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkOut">Check-out Date</label>
+                        <input type="date" id="checkOut" required>
+                    </div>
+                </div>
+
+                <div class="price-summary">
+                    <div>
+                        <span>Room Rate / Night</span>
+                        <strong id="roomRate">₹0</strong>
+                    </div>
+                    <div>
+                        <span>Total Nights</span>
+                        <strong id="totalNights">0</strong>
+                    </div>
+                    <div class="total-price">
+                        <span>Estimated Total</span>
+                        <strong id="totalPrice">₹0</strong>
+                    </div>
+                </div>
+
+                <p class="form-error" id="formError" role="alert" hidden></p>
+
+                <button type="submit" class="primary-btn submit-btn">
+                    Confirm Reservation →
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/app.js" defer></script>
+
+</body>
+
+</html>
